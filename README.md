@@ -24,7 +24,14 @@ dotnet tool install --global cap.dotnetdoctor
 dotnet doctor
 ```
 
-The global tool requires the .NET 10 runtime.
+The global tool requires the .NET 10 runtime. To update an existing installation and verify which version runs:
+
+```sh
+dotnet tool update --global cap.dotnetdoctor
+dotnet doctor --version
+```
+
+For scripts, a completed diagnostic report returns `0` when every check passes and `1` when a check fails. Use the exit code instead of parsing localized messages.
 
 `dotnet doctor` runs every diagnostic in order: Git, Git hooks, the `commit-msg` hook, then .NET SDK selection. To set up supported hook configuration, run:
 
